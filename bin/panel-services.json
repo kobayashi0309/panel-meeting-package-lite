@@ -1,0 +1,72 @@
+{
+  "_comment": "Lite edition: a reduced 3-service subset of the full panel-services.json. Same format; add services in the same shape as needed.",
+  "services": {
+    "chatgpt": {
+      "homeUrl": "https://chatgpt.com/",
+      "hostPattern": "chatgpt\\.com|chat\\.openai\\.com",
+      "inputSelectors": [
+        "#prompt-textarea",
+        "div[contenteditable=\"true\"]",
+        "textarea"
+      ],
+      "label": "ChatGPT",
+      "loginCtaPattern": "^(ログイン|Log in|Sign in)$",
+      "loginUrlPattern": "(chatgpt\\.com/auth|openai\\.com/auth)",
+      "replySelectors": [
+        "[data-message-author-role=\"assistant\"]",
+        "main"
+      ],
+      "sendButtonSelectors": [
+        "[data-testid=\"send-button\"]",
+        "button[aria-label=\"Send prompt\"]",
+        "button[aria-label=\"プロンプトを送信\"]"
+      ],
+      "sendKey": "Enter"
+    },
+    "claude": {
+      "homeUrl": "https://claude.ai/new",
+      "hostPattern": "claude\\.ai",
+      "inputSelectors": [
+        "[data-testid=\"chat-input\"]",
+        "div.ProseMirror[contenteditable=\"true\"]",
+        "div[contenteditable=\"true\"]"
+      ],
+      "label": "Claude",
+      "loginCtaPattern": "^(Continue with|Google で続ける|メールで続ける)",
+      "loginUrlPattern": "claude\\.ai/(login|upgrade|onboarding)",
+      "replySelectors": [
+        "[data-testid=\"assistant-message\"]",
+        ".font-claude-response",
+        "main"
+      ],
+      "sendButtonSelectors": [
+        "[data-testid=\"send-button\"]",
+        "button[aria-label=\"Send message\"]",
+        "button[aria-label=\"メッセージを送信\"]"
+      ],
+      "sendKey": "Enter"
+    },
+    "perplexity": {
+      "homeUrl": "https://www.perplexity.ai/",
+      "hostPattern": "perplexity\\.ai",
+      "inputSelectors": [
+        "div[contenteditable=\"true\"][placeholder]",
+        "div[contenteditable=\"true\"]",
+        "textarea"
+      ],
+      "label": "Perplexity",
+      "loginCtaPattern": "^(Log in|Sign in|ログイン)$",
+      "loginUrlPattern": "perplexity\\.ai/(login|signin)",
+      "replySelectors": [
+        ".prose",
+        "[id^=\"markdown-content\"]",
+        "main"
+      ],
+      "sendButtonSelectors": [
+        "button[aria-label=\"Submit\"]",
+        "button[aria-label=\"送信\"]"
+      ],
+      "sendKey": "Enter"
+    }
+  }
+}
